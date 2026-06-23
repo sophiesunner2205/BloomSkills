@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BloomSkills — Grow through every little experience</title>
+  <meta name="description" content="BloomSkills giup nguoi tre phat trien ky nang song, ky nang mem thong qua nhung cau chuyen that va goc nhin da chieu.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 90'><g transform='translate(45,38)'><ellipse cx='0' cy='-14' rx='7' ry='12' fill='%23F2C4CE' transform='rotate(0)'/><ellipse cx='0' cy='-14' rx='7' ry='12' fill='%23F2C4CE' transform='rotate(72)'/><ellipse cx='0' cy='-14' rx='7' ry='12' fill='%23F2C4CE' transform='rotate(144)'/><ellipse cx='0' cy='-14' rx='7' ry='12' fill='%23F2C4CE' transform='rotate(216)'/><ellipse cx='0' cy='-14' rx='7' ry='12' fill='%23F2C4CE' transform='rotate(288)'/><circle cx='0' cy='0' r='8' fill='%23FFD4A8'/><circle cx='-3' cy='-1' r='1.3' fill='%232C3E2D'/><circle cx='3' cy='-1' r='1.3' fill='%232C3E2D'/><path d='M-2 3Q0 5 2 3' stroke='%232C3E2D' stroke-width='1' fill='none'/></g></svg>">
+
+  <!-- SVG icon definitions used across the page -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;">
+    <defs>
+      <!-- Base bloom flower (reusable petals + face) -->
+      <g id="bloom-base">
+        <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#E8899E" transform="rotate(0)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#F0B0C2" transform="rotate(72)" opacity="0.85"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#E8899E" transform="rotate(144)" opacity="0.8"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#F0B0C2" transform="rotate(216)" opacity="0.85"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#E8899E" transform="rotate(288)" opacity="0.9"/>
+        <circle cx="0" cy="0" r="8" fill="#FFD4A8"/>
+        <circle cx="-12" cy="2" r="3" fill="#E8899E" opacity="0.7"/>
+        <circle cx="12" cy="2" r="3" fill="#E8899E" opacity="0.7"/>
+        <circle cx="-3" cy="-1" r="1.5" fill="#1A2E1B"/>
+        <circle cx="-2.5" cy="-1.8" r="0.5" fill="white" opacity="0.8"/>
+        <circle cx="3" cy="-1" r="1.5" fill="#1A2E1B"/>
+        <circle cx="3.5" cy="-1.8" r="0.5" fill="white" opacity="0.8"/>
+      </g>
+
+      <!-- Communication: Bloom with speech bubble -->
+      <symbol id="icon-communication" viewBox="0 0 80 80">
+        <g transform="translate(40,42)">
+          <use href="#bloom-base"/>
+          <path d="M -2 4 Q 0 7 2 4" stroke="#1A2E1B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <path d="M 52 12 Q 68 12 68 22 Q 68 30 56 30 L 50 35 L 52 28 Q 44 28 44 22 Q 44 12 52 12 Z" fill="#5B7A4E" opacity="0.9"/>
+        <circle cx="53" cy="21" r="1.2" fill="white"/>
+        <circle cx="57" cy="21" r="1.2" fill="white"/>
+        <circle cx="61" cy="21" r="1.2" fill="white"/>
+      </symbol>
+
+      <!-- Workplace: Bloom with briefcase -->
+      <symbol id="icon-workplace" viewBox="0 0 80 80">
+        <g transform="translate(40,38)">
+          <use href="#bloom-base"/>
+          <path d="M -3 4 Q 0 6 3 4" stroke="#1A2E1B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <rect x="25" y="56" width="30" height="20" rx="3" fill="#5B7A4E" opacity="0.95"/>
+        <rect x="35" y="52" width="10" height="6" rx="2" fill="none" stroke="#5B7A4E" stroke-width="2.5"/>
+        <rect x="37" y="63" width="6" height="4" rx="1" fill="#FFD4A8"/>
+      </symbol>
+
+      <!-- Self Growth: Bloom as sprout -->
+      <symbol id="icon-selfgrowth" viewBox="0 0 80 80">
+        <g transform="translate(40,36)">
+          <use href="#bloom-base"/>
+          <path d="M -2 4 Q 0 7 2 4" stroke="#1A2E1B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <path d="M 40 50 Q 40 62 40 72" stroke="#6B8F5E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M 40 58 Q 32 52 28 56" stroke="#6B8F5E" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <ellipse cx="29" cy="54" rx="5" ry="3" fill="#8FB882" transform="rotate(-25 29 54)" opacity="0.8"/>
+        <path d="M 40 64 Q 48 58 52 62" stroke="#6B8F5E" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <ellipse cx="51" cy="60" rx="5" ry="3" fill="#8FB882" transform="rotate(25 51 60)" opacity="0.8"/>
+      </symbol>
+
+      <!-- Career: Bloom with star/arrow up -->
+      <symbol id="icon-career" viewBox="0 0 80 80">
+        <g transform="translate(40,42)">
+          <use href="#bloom-base"/>
+          <path d="M -3 3 Q 0 8 3 3" stroke="#1A2E1B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <path d="M 60 36 L 60 14" stroke="#D4654E" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 55 19 L 60 12 L 65 19" stroke="#D4654E" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="16,22 18,18 20,22 24,22 21,25 22,29 18,27 14,29 15,25 12,22" fill="#FFD4A8" opacity="0.7"/>
+      </symbol>
+
+      <!-- Relationships: Two mini blooms -->
+      <symbol id="icon-relationships" viewBox="0 0 80 80">
+        <g transform="translate(30,40) scale(0.85)">
+          <use href="#bloom-base"/>
+          <path d="M -2 4 Q 0 6 2 4" stroke="#1A2E1B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(52,40) scale(0.85)">
+          <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#8FB882" transform="rotate(0)" opacity="0.9"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#9AB88D" transform="rotate(72)" opacity="0.85"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#8FB882" transform="rotate(144)" opacity="0.8"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#9AB88D" transform="rotate(216)" opacity="0.85"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#8FB882" transform="rotate(288)" opacity="0.9"/>
+          <circle cx="0" cy="0" r="8" fill="#FFD4A8"/>
+          <circle cx="-12" cy="2" r="3" fill="#8FB882" opacity="0.7"/>
+          <circle cx="12" cy="2" r="3" fill="#8FB882" opacity="0.7"/>
+          <circle cx="-3" cy="-1" r="1.5" fill="#1A2E1B"/>
+          <circle cx="3" cy="-1" r="1.5" fill="#1A2E1B"/>
+          <path d="M -2 4 Q 0 6 2 4" stroke="#1A2E1B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <path d="M 36 58 Q 41 64 46 58" stroke="#D4654E" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+      </symbol>
+
+      <!-- Bloom Corner: Bloom with sparkles -->
+      <symbol id="icon-corner" viewBox="0 0 80 80">
+        <g transform="translate(40,42)">
+          <use href="#bloom-base"/>
+          <path d="M -4 3 Q 0 9 4 3" stroke="#1A2E1B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <g fill="#FFD4A8" opacity="0.7">
+          <polygon points="18,18 19,15 20,18 23,18 20.5,20 21.5,23 19,21 16.5,23 17.5,20 15,18"/>
+          <polygon points="60,14 61,11 62,14 65,14 62.5,16 63.5,19 61,17 58.5,19 59.5,16 57,14" transform="scale(0.8) translate(10,5)"/>
+          <polygon points="64,30 65,28 66,30 68,30 66.5,31.5 67,34 65,32.5 63,34 63.5,31.5 62,30"/>
+        </g>
+      </symbol>
+
+      <!-- Journal featured: Bloom reading book -->
+      <symbol id="illust-reading" viewBox="0 0 200 200">
+        <g transform="translate(100,80)">
+          <ellipse cx="0" cy="-28" rx="14" ry="24" fill="#E8899E" transform="rotate(0)" opacity="0.9"/>
+          <ellipse cx="0" cy="-28" rx="14" ry="24" fill="#F0B0C2" transform="rotate(72)" opacity="0.85"/>
+          <ellipse cx="0" cy="-28" rx="14" ry="24" fill="#E8899E" transform="rotate(144)" opacity="0.8"/>
+          <ellipse cx="0" cy="-28" rx="14" ry="24" fill="#F0B0C2" transform="rotate(216)" opacity="0.85"/>
+          <ellipse cx="0" cy="-28" rx="14" ry="24" fill="#E8899E" transform="rotate(288)" opacity="0.9"/>
+          <circle cx="0" cy="0" r="16" fill="#FFD4A8"/>
+          <circle cx="-20" cy="4" r="5" fill="#E8899E" opacity="0.7"/>
+          <circle cx="20" cy="4" r="5" fill="#E8899E" opacity="0.7"/>
+          <circle cx="-5" cy="-2" r="2.8" fill="#1A2E1B"/>
+          <circle cx="-4" cy="-3.5" r="1" fill="white" opacity="0.8"/>
+          <circle cx="5" cy="-2" r="2.8" fill="#1A2E1B"/>
+          <circle cx="6" cy="-3.5" r="1" fill="white" opacity="0.8"/>
+          <path d="M -5 7 Q 0 14 5 7" stroke="#1A2E1B" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </g>
+        <rect x="60" y="110" width="80" height="55" rx="4" fill="#6B8F5E" opacity="0.7"/>
+        <path d="M 100 110 L 100 165" stroke="#5B7A4E" stroke-width="1.5"/>
+        <line x1="70" y1="120" x2="95" y2="120" stroke="#5B7A4E" stroke-width="1" opacity="0.7"/>
+        <line x1="70" y1="128" x2="92" y2="128" stroke="#5B7A4E" stroke-width="1" opacity="0.7"/>
+        <line x1="70" y1="136" x2="88" y2="136" stroke="#5B7A4E" stroke-width="1" opacity="0.7"/>
+        <line x1="105" y1="120" x2="130" y2="120" stroke="#5B7A4E" stroke-width="1" opacity="0.7"/>
+        <line x1="105" y1="128" x2="128" y2="128" stroke="#5B7A4E" stroke-width="1" opacity="0.7"/>
+        <line x1="105" y1="136" x2="125" y2="136" stroke="#5B7A4E" stroke-width="1" opacity="0.7"/>
+      </symbol>
+
+      <!-- Journal card: Bloom sad (ghost story) -->
+      <symbol id="illust-sad" viewBox="0 0 200 200">
+        <g transform="translate(100,90)">
+          <ellipse cx="0" cy="-28" rx="14" ry="24" fill="#E8899E" transform="rotate(0)" opacity="0.8"/>
+          <ellipse cx="0" cy="-28" rx="14" ry="24" fill="#F0B0C2" transform="rotate(72)" opacity="0.75"/>
+          <ellipse cx="0" cy="-28" rx="14" ry="24" fill="#E8899E" transform="rotate(144)" opacity="0.7"/>
+          <ellipse cx="0" cy="-28" rx="14" ry="24" fill="#F0B0C2" transform="rotate(216)" opacity="0.75"/>
+          <ellipse cx="0" cy="-28" rx="14" ry="24" fill="#E8899E" transform="rotate(288)" opacity="0.8"/>
+          <circle cx="0" cy="0" r="16" fill="#FFD4A8"/>
+          <circle cx="-20" cy="4" r="5" fill="#E8899E" opacity="0.8"/>
+          <circle cx="20" cy="4" r="5" fill="#E8899E" opacity="0.8"/>
+          <circle cx="-5" cy="-2" r="2.8" fill="#1A2E1B"/>
+          <circle cx="-4" cy="-3.5" r="1" fill="white" opacity="0.8"/>
+          <circle cx="5" cy="-2" r="2.8" fill="#1A2E1B"/>
+          <circle cx="6" cy="-3.5" r="1" fill="white" opacity="0.8"/>
+          <!-- Sad mouth -->
+          <path d="M -5 9 Q 0 5 5 9" stroke="#1A2E1B" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Tear -->
+          <path d="M 7 2 Q 9 8 7 10" stroke="#87CEEB" stroke-width="1.5" fill="#87CEEB" opacity="0.7"/>
+        </g>
+      </symbol>
+
+      <!-- Journal card: Bloom thinking (quiet) -->
+      <symbol id="illust-thinking" viewBox="0 0 200 200">
+        <g transform="translate(100,90)">
+          <ellipse cx="0" cy="-28" rx="14" ry="24" fill="#8FB882" transform="rotate(0)" opacity="0.9"/>
+          <ellipse cx="0" cy="-28" rx="14" ry="24" fill="#9AB88D" transform="rotate(72)" opacity="0.85"/>
+          <ellipse cx="0" cy="-28" rx="14" ry="24" fill="#8FB882" transform="rotate(144)" opacity="0.8"/>
+          <ellipse cx="0" cy="-28" rx="14" ry="24" fill="#9AB88D" transform="rotate(216)" opacity="0.85"/>
+          <ellipse cx="0" cy="-28" rx="14" ry="24" fill="#8FB882" transform="rotate(288)" opacity="0.9"/>
+          <circle cx="0" cy="0" r="16" fill="#FFD4A8"/>
+          <circle cx="-20" cy="4" r="5" fill="#8FB882" opacity="0.7"/>
+          <circle cx="20" cy="4" r="5" fill="#8FB882" opacity="0.7"/>
+          <ellipse cx="-5" cy="-2" rx="3" ry="2.5" fill="#1A2E1B"/>
+          <circle cx="-4" cy="-3" r="1" fill="white" opacity="0.8"/>
+          <ellipse cx="5" cy="-2" rx="3" ry="2.5" fill="#1A2E1B"/>
+          <circle cx="6" cy="-3" r="1" fill="white" opacity="0.8"/>
+          <!-- Thoughtful mouth -->
+          <path d="M -3 8 Q 0 9 3 8" stroke="#1A2E1B" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- Thought bubble -->
+        <circle cx="135" cy="62" r="12" fill="white" opacity="0.8"/>
+        <circle cx="125" cy="76" r="6" fill="white" opacity="0.7"/>
+        <circle cx="118" cy="82" r="3" fill="white" opacity="0.2"/>
+        <text x="131" y="66" text-anchor="middle" font-size="10" fill="#3D5340" font-family="sans-serif">?</text>
+      </symbol>
+
+      <!-- Picks icons -->
+      <symbol id="illust-book" viewBox="0 0 80 80">
+        <g transform="translate(40,30) scale(0.7)">
+          <use href="#bloom-base"/>
+          <path d="M -3 4 Q 0 6 3 4" stroke="#1A2E1B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <rect x="22" y="50" width="36" height="24" rx="2" fill="#6B8F5E" opacity="0.8"/>
+        <path d="M 40 50 L 40 74" stroke="#5B7A4E" stroke-width="1"/>
+      </symbol>
+
+      <symbol id="illust-mic" viewBox="0 0 80 80">
+        <g transform="translate(40,32) scale(0.7)">
+          <use href="#bloom-base"/>
+          <path d="M -4 3 Q 0 9 4 3" stroke="#1A2E1B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <rect x="36" y="52" width="8" height="16" rx="4" fill="#6B8F5E" opacity="0.8"/>
+        <path d="M 32 60 Q 32 72 40 72 Q 48 72 48 60" stroke="#5B7A4E" stroke-width="1.5" fill="none"/>
+        <line x1="40" y1="72" x2="40" y2="76" stroke="#5B7A4E" stroke-width="1.5"/>
+      </symbol>
+
+      <symbol id="illust-pen" viewBox="0 0 80 80">
+        <g transform="translate(40,32) scale(0.7)">
+          <use href="#bloom-base"/>
+          <path d="M -2 4 Q 0 7 2 4" stroke="#1A2E1B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <path d="M 28 74 L 34 52 L 46 52 L 52 74 Z" fill="#E8D5C4" opacity="0.7" rx="2"/>
+        <line x1="34" y1="58" x2="46" y2="58" stroke="#5B7A4E" stroke-width="1" opacity="0.8"/>
+        <line x1="34" y1="63" x2="44" y2="63" stroke="#5B7A4E" stroke-width="1" opacity="0.8"/>
+        <line x1="34" y1="68" x2="42" y2="68" stroke="#5B7A4E" stroke-width="1" opacity="0.8"/>
+      </symbol>
+
+      <symbol id="illust-bulb" viewBox="0 0 80 80">
+        <g transform="translate(40,36) scale(0.7)">
+          <use href="#bloom-base"/>
+          <path d="M -3 3 Q 0 8 3 3" stroke="#1A2E1B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <circle cx="40" cy="14" r="10" fill="#FFD4A8" opacity="0.7"/>
+        <path d="M 36 24 L 36 28 L 44 28 L 44 24" stroke="#D4654E" stroke-width="1.5" fill="none" opacity="0.8"/>
+        <line x1="40" y1="4" x2="40" y2="0" stroke="#FFD4A8" stroke-width="1" opacity="0.7"/>
+        <line x1="50" y1="10" x2="54" y2="8" stroke="#FFD4A8" stroke-width="1" opacity="0.7"/>
+        <line x1="30" y1="10" x2="26" y2="8" stroke="#FFD4A8" stroke-width="1" opacity="0.7"/>
+      </symbol>
+
+      <symbol id="illust-leaf" viewBox="0 0 80 80">
+        <g transform="translate(40,32) scale(0.7)">
+          <use href="#bloom-base"/>
+          <path d="M -2 4 Q 0 6 2 4" stroke="#1A2E1B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <ellipse cx="40" cy="64" rx="16" ry="8" fill="#8FB882" opacity="0.7" transform="rotate(-15 40 64)"/>
+        <path d="M 40 56 Q 40 64 40 72" stroke="#6B8F5E" stroke-width="1.5" fill="none"/>
+        <path d="M 32 62 Q 40 58 48 62" stroke="#6B8F5E" stroke-width="1" fill="none" opacity="0.8"/>
+      </symbol>
+
+      <!-- Resource icons -->
+      <symbol id="res-cv" viewBox="0 0 60 60">
+        <g transform="translate(30,22) scale(0.55)">
+          <use href="#bloom-base"/>
+          <path d="M -2 4 Q 0 6 2 4" stroke="#1A2E1B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <rect x="16" y="36" width="28" height="20" rx="2" fill="#6B8F5E" opacity="0.7"/>
+        <line x1="20" y1="41" x2="40" y2="41" stroke="#5B7A4E" stroke-width="1" opacity="0.7"/>
+        <line x1="20" y1="46" x2="36" y2="46" stroke="#5B7A4E" stroke-width="1" opacity="0.7"/>
+        <line x1="20" y1="51" x2="32" y2="51" stroke="#5B7A4E" stroke-width="1" opacity="0.7"/>
+      </symbol>
+
+      <symbol id="res-notes" viewBox="0 0 60 60">
+        <g transform="translate(30,22) scale(0.55)">
+          <use href="#bloom-base"/>
+          <path d="M -3 4 Q 0 6 3 4" stroke="#1A2E1B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <rect x="18" y="36" width="24" height="20" rx="2" fill="#E8D5C4" opacity="0.8"/>
+        <line x1="22" y1="42" x2="38" y2="42" stroke="#5B7A4E" stroke-width="0.8" opacity="0.7"/>
+        <line x1="22" y1="47" x2="35" y2="47" stroke="#5B7A4E" stroke-width="0.8" opacity="0.7"/>
+        <circle cx="22" y="42" r="1.5" fill="#D4654E" opacity="0.7" cy="42"/>
+        <circle cx="22" cy="47" r="1.5" fill="#D4654E" opacity="0.7"/>
+      </symbol>
+
+      <symbol id="res-journal" viewBox="0 0 60 60">
+        <g transform="translate(30,22) scale(0.55)">
+          <use href="#bloom-base"/>
+          <path d="M -2 4 Q 0 7 2 4" stroke="#1A2E1B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <rect x="17" y="36" width="26" height="20" rx="3" fill="#F0B0C2" opacity="0.7"/>
+        <path d="M 30 36 L 30 56" stroke="#F2C4CE" stroke-width="1"/>
+        <circle cx="30" cy="40" r="2" fill="#D4654E" opacity="0.8"/>
+      </symbol>
+
+      <symbol id="res-goal" viewBox="0 0 60 60">
+        <g transform="translate(30,22) scale(0.55)">
+          <use href="#bloom-base"/>
+          <path d="M -3 3 Q 0 8 3 3" stroke="#1A2E1B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <circle cx="30" cy="48" r="10" fill="none" stroke="#D4654E" stroke-width="1.5" opacity="0.8"/>
+        <circle cx="30" cy="48" r="6" fill="none" stroke="#D4654E" stroke-width="1.5" opacity="0.7"/>
+        <circle cx="30" cy="48" r="2.5" fill="#D4654E" opacity="0.8"/>
+      </symbol>
+
+      <symbol id="res-checklist" viewBox="0 0 60 60">
+        <g transform="translate(30,22) scale(0.55)">
+          <use href="#bloom-base"/>
+          <path d="M -2 4 Q 0 6 2 4" stroke="#1A2E1B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <rect x="18" y="36" width="24" height="20" rx="2" fill="#8FB882" opacity="0.7"/>
+        <path d="M 21 42 L 23 44 L 27 40" stroke="#6B8F5E" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <line x1="30" y1="42" x2="38" y2="42" stroke="#5B7A4E" stroke-width="1" opacity="0.7"/>
+        <path d="M 21 49 L 23 51 L 27 47" stroke="#6B8F5E" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <line x1="30" y1="49" x2="36" y2="49" stroke="#5B7A4E" stroke-width="1" opacity="0.7"/>
+      </symbol>
+
+      <symbol id="res-email" viewBox="0 0 60 60">
+        <g transform="translate(30,22) scale(0.55)">
+          <use href="#bloom-base"/>
+          <path d="M -2 4 Q 0 6 2 4" stroke="#1A2E1B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <rect x="16" y="38" width="28" height="18" rx="3" fill="#E8D5C4" opacity="0.8"/>
+        <path d="M 16 40 L 30 50 L 44 40" stroke="#5B7A4E" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      </symbol>
+
+      <!-- Community icons: Bloom variants with platform colors -->
+      <symbol id="comm-facebook" viewBox="0 0 80 80">
+        <g transform="translate(40,36) scale(0.8)">
+          <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#90CAF9" transform="rotate(0)" opacity="0.9"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#90CAF9" transform="rotate(72)" opacity="0.85"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#90CAF9" transform="rotate(144)" opacity="0.8"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#90CAF9" transform="rotate(216)" opacity="0.85"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#90CAF9" transform="rotate(288)" opacity="0.9"/>
+          <circle cx="0" cy="0" r="8" fill="#FFD4A8"/>
+          <circle cx="-3" cy="-1" r="1.5" fill="#1A2E1B"/>
+          <circle cx="3" cy="-1" r="1.5" fill="#1A2E1B"/>
+          <path d="M -3 4 Q 0 7 3 4" stroke="#1A2E1B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <text x="40" y="70" text-anchor="middle" font-size="16" fill="#4267B2" font-weight="bold" font-family="sans-serif">f</text>
+      </symbol>
+
+      <symbol id="comm-discord" viewBox="0 0 80 80">
+        <g transform="translate(40,36) scale(0.8)">
+          <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#B39DDB" transform="rotate(0)" opacity="0.9"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#B39DDB" transform="rotate(72)" opacity="0.85"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#B39DDB" transform="rotate(144)" opacity="0.8"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#B39DDB" transform="rotate(216)" opacity="0.85"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#B39DDB" transform="rotate(288)" opacity="0.9"/>
+          <circle cx="0" cy="0" r="8" fill="#FFD4A8"/>
+          <circle cx="-3" cy="-1" r="1.5" fill="#1A2E1B"/>
+          <circle cx="3" cy="-1" r="1.5" fill="#1A2E1B"/>
+          <path d="M -4 3 Q 0 9 4 3" stroke="#1A2E1B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <path d="M 30 64 Q 32 60 36 62 L 44 62 Q 48 60 50 64 Q 48 68 44 66 L 36 66 Q 32 68 30 64 Z" fill="#7289DA" opacity="0.7"/>
+      </symbol>
+
+      <symbol id="comm-zalo" viewBox="0 0 80 80">
+        <g transform="translate(40,36) scale(0.8)">
+          <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#A5D6A7" transform="rotate(0)" opacity="0.9"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#A5D6A7" transform="rotate(72)" opacity="0.85"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#A5D6A7" transform="rotate(144)" opacity="0.8"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#A5D6A7" transform="rotate(216)" opacity="0.85"/>
+          <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#A5D6A7" transform="rotate(288)" opacity="0.9"/>
+          <circle cx="0" cy="0" r="8" fill="#FFD4A8"/>
+          <circle cx="-3" cy="-1" r="1.5" fill="#1A2E1B"/>
+          <circle cx="3" cy="-1" r="1.5" fill="#1A2E1B"/>
+          <path d="M -2 4 Q 0 6 2 4" stroke="#1A2E1B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <text x="40" y="71" text-anchor="middle" font-size="11" fill="#0068FF" font-weight="bold" font-family="sans-serif">Z</text>
+      </symbol>
+
+      <symbol id="comm-workshop" viewBox="0 0 80 80">
+        <g transform="translate(40,36) scale(0.8)">
+          <use href="#bloom-base"/>
+          <path d="M -3 3 Q 0 8 3 3" stroke="#1A2E1B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <path d="M 28 60 L 40 54 L 52 60 L 52 70 L 40 76 L 28 70 Z" fill="#E8899E" opacity="0.8"/>
+        <path d="M 40 54 L 40 76" stroke="#F2C4CE" stroke-width="1" opacity="0.7"/>
+        <path d="M 28 60 L 40 66 L 52 60" stroke="#F2C4CE" stroke-width="1" opacity="0.7" fill="none"/>
+      </symbol>
+
+      <!-- Footer social icons -->
+      <symbol id="social-instagram" viewBox="0 0 24 24">
+        <rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="18" cy="6" r="1.2" fill="currentColor"/>
+      </symbol>
+      <symbol id="social-facebook" viewBox="0 0 24 24">
+        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="social-linkedin" viewBox="0 0 24 24">
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="2" y="9" width="4" height="12" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="4" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      </symbol>
+      <symbol id="social-email" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M 2 6 L 12 13 L 22 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </symbol>
+
+      <!-- Story avatars: mini bloom expressions -->
+      <symbol id="avatar-bloom-pink" viewBox="0 0 60 60">
+        <g transform="translate(30,30)">
+          <ellipse cx="0" cy="-12" rx="6" ry="10" fill="#E8899E" transform="rotate(0)" opacity="0.9"/>
+          <ellipse cx="0" cy="-12" rx="6" ry="10" fill="#F0B0C2" transform="rotate(72)" opacity="0.85"/>
+          <ellipse cx="0" cy="-12" rx="6" ry="10" fill="#E8899E" transform="rotate(144)" opacity="0.8"/>
+          <ellipse cx="0" cy="-12" rx="6" ry="10" fill="#F0B0C2" transform="rotate(216)" opacity="0.85"/>
+          <ellipse cx="0" cy="-12" rx="6" ry="10" fill="#E8899E" transform="rotate(288)" opacity="0.9"/>
+          <circle cx="0" cy="0" r="7" fill="#FFD4A8"/>
+          <circle cx="-2.5" cy="-1" r="1.2" fill="#1A2E1B"/>
+          <circle cx="2.5" cy="-1" r="1.2" fill="#1A2E1B"/>
+          <path d="M -2 3 Q 0 5 2 3" stroke="#1A2E1B" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+        </g>
+      </symbol>
+
+      <symbol id="avatar-bloom-green" viewBox="0 0 60 60">
+        <g transform="translate(30,30)">
+          <ellipse cx="0" cy="-12" rx="6" ry="10" fill="#8FB882" transform="rotate(0)" opacity="0.9"/>
+          <ellipse cx="0" cy="-12" rx="6" ry="10" fill="#9AB88D" transform="rotate(72)" opacity="0.85"/>
+          <ellipse cx="0" cy="-12" rx="6" ry="10" fill="#8FB882" transform="rotate(144)" opacity="0.8"/>
+          <ellipse cx="0" cy="-12" rx="6" ry="10" fill="#9AB88D" transform="rotate(216)" opacity="0.85"/>
+          <ellipse cx="0" cy="-12" rx="6" ry="10" fill="#8FB882" transform="rotate(288)" opacity="0.9"/>
+          <circle cx="0" cy="0" r="7" fill="#FFD4A8"/>
+          <circle cx="-2.5" cy="-1" r="1.2" fill="#1A2E1B"/>
+          <circle cx="2.5" cy="-1" r="1.2" fill="#1A2E1B"/>
+          <path d="M -2 3 Q 0 5 2 3" stroke="#1A2E1B" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+        </g>
+      </symbol>
+
+      <symbol id="avatar-bloom-beige" viewBox="0 0 60 60">
+        <g transform="translate(30,30)">
+          <ellipse cx="0" cy="-12" rx="6" ry="10" fill="#E8D5C4" transform="rotate(0)" opacity="0.9"/>
+          <ellipse cx="0" cy="-12" rx="6" ry="10" fill="#F0E4D8" transform="rotate(72)" opacity="0.85"/>
+          <ellipse cx="0" cy="-12" rx="6" ry="10" fill="#E8D5C4" transform="rotate(144)" opacity="0.8"/>
+          <ellipse cx="0" cy="-12" rx="6" ry="10" fill="#F0E4D8" transform="rotate(216)" opacity="0.85"/>
+          <ellipse cx="0" cy="-12" rx="6" ry="10" fill="#E8D5C4" transform="rotate(288)" opacity="0.9"/>
+          <circle cx="0" cy="0" r="7" fill="#FFD4A8"/>
+          <circle cx="-2.5" cy="-1" r="1.2" fill="#1A2E1B"/>
+          <circle cx="2.5" cy="-1" r="1.2" fill="#1A2E1B"/>
+          <path d="M -2 3 Q 0 5 2 3" stroke="#1A2E1B" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="#" class="nav-logo">
+        <svg class="bloom-icon" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(45,38)">
+            <ellipse cx="0" cy="-18" rx="9" ry="16" fill="#E8899E" transform="rotate(0)" opacity="0.9"/>
+            <ellipse cx="0" cy="-18" rx="9" ry="16" fill="#F0B0C2" transform="rotate(72)" opacity="0.85"/>
+            <ellipse cx="0" cy="-18" rx="9" ry="16" fill="#E8899E" transform="rotate(144)" opacity="0.8"/>
+            <ellipse cx="0" cy="-18" rx="9" ry="16" fill="#F0B0C2" transform="rotate(216)" opacity="0.85"/>
+            <ellipse cx="0" cy="-18" rx="9" ry="16" fill="#E8899E" transform="rotate(288)" opacity="0.9"/>
+            <circle cx="0" cy="0" r="10" fill="#FFD4A8"/>
+            <circle cx="-3" cy="-2" r="1.8" fill="#1A2E1B"/>
+            <circle cx="3" cy="-2" r="1.8" fill="#1A2E1B"/>
+            <path d="M -3 3 Q 0 6 3 3" stroke="#1A2E1B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          </g>
+          <path d="M 45 52 Q 45 70 45 80" stroke="#6B8F5E" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M 45 62 Q 35 56 30 60" stroke="#6B8F5E" stroke-width="2" fill="none" stroke-linecap="round">
+            <animateTransform attributeName="transform" type="rotate" values="0 45 62;4 45 62;0 45 62" dur="3s" repeatCount="indefinite"/>
+          </path>
+          <path d="M 45 68 Q 55 62 60 66" stroke="#6B8F5E" stroke-width="2" fill="none" stroke-linecap="round">
+            <animateTransform attributeName="transform" type="rotate" values="0 45 68;-4 45 68;0 45 68" dur="3.5s" repeatCount="indefinite"/>
+          </path>
+        </svg>
+        BloomSkills
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#journal">Journal</a></li>
+        <li><a href="#skills">Skills Library</a></li>
+        <li><a href="#stories">Real Stories</a></li>
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#community">Community</a></li>
+        <li><a href="#newsletter" class="nav-cta">Subscribe</a></li>
+      </ul>
+
+      <button class="mobile-toggle" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-mascot">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="animation: floatGentle 4s ease-in-out infinite;">
+          <g class="bloom-mascot-face" transform="translate(100,85)">
+            <ellipse cx="0" cy="-36" rx="18" ry="32" fill="#E8899E" transform="rotate(0)" opacity="0.9">
+              <animateTransform attributeName="transform" type="rotate" values="0 0 0;2 0 0;0 0 0" dur="3s" repeatCount="indefinite"/>
+            </ellipse>
+            <ellipse cx="0" cy="-36" rx="18" ry="32" fill="#F0B0C2" transform="rotate(72)" opacity="0.85">
+              <animateTransform attributeName="transform" type="rotate" values="72 0 0;70 0 0;72 0 0" dur="3.2s" repeatCount="indefinite"/>
+            </ellipse>
+            <ellipse cx="0" cy="-36" rx="18" ry="32" fill="#E8899E" transform="rotate(144)" opacity="0.8">
+              <animateTransform attributeName="transform" type="rotate" values="144 0 0;146 0 0;144 0 0" dur="2.8s" repeatCount="indefinite"/>
+            </ellipse>
+            <ellipse cx="0" cy="-36" rx="18" ry="32" fill="#F0B0C2" transform="rotate(216)" opacity="0.85">
+              <animateTransform attributeName="transform" type="rotate" values="216 0 0;214 0 0;216 0 0" dur="3.4s" repeatCount="indefinite"/>
+            </ellipse>
+            <ellipse cx="0" cy="-36" rx="18" ry="32" fill="#E8899E" transform="rotate(288)" opacity="0.9">
+              <animateTransform attributeName="transform" type="rotate" values="288 0 0;290 0 0;288 0 0" dur="3.1s" repeatCount="indefinite"/>
+            </ellipse>
+            <circle cx="0" cy="0" r="22" fill="#FFD4A8"/>
+            <circle cx="-16" cy="5" r="6" fill="#E8899E" opacity="0.8"/>
+            <circle cx="16" cy="5" r="6" fill="#E8899E" opacity="0.8"/>
+            <g class="bloom-eye" style="transform-origin: -7px -4px;">
+              <circle class="bloom-eye-left" cx="-7" cy="-4" r="3.5" fill="#1A2E1B"/>
+              <circle cx="-6" cy="-5.5" r="1.2" fill="white" opacity="0.8"/>
+            </g>
+            <g class="bloom-eye" style="transform-origin: 7px -4px;">
+              <circle class="bloom-eye-right" cx="7" cy="-4" r="3.5" fill="#1A2E1B"/>
+              <circle cx="8" cy="-5.5" r="1.2" fill="white" opacity="0.8"/>
+            </g>
+            <path class="bloom-mouth" d="M -6 8 Q 0 16 6 8" stroke="#1A2E1B" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+          <path d="M 100 110 Q 100 145 100 170" stroke="#6B8F5E" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M 100 135 Q 82 122 75 130" stroke="#6B8F5E" stroke-width="3" fill="none" stroke-linecap="round">
+            <animateTransform attributeName="transform" type="rotate" values="0 100 135;5 100 135;0 100 135" dur="3s" repeatCount="indefinite"/>
+          </path>
+          <ellipse cx="78" cy="128" rx="8" ry="4" fill="#8FB882" transform="rotate(-30 78 128)" opacity="0.8">
+            <animateTransform attributeName="transform" type="rotate" values="-30 78 128;-25 78 128;-30 78 128" dur="3s" repeatCount="indefinite"/>
+          </ellipse>
+          <path d="M 100 150 Q 118 138 125 146" stroke="#6B8F5E" stroke-width="3" fill="none" stroke-linecap="round">
+            <animateTransform attributeName="transform" type="rotate" values="0 100 150;-5 100 150;0 100 150" dur="3.5s" repeatCount="indefinite"/>
+          </path>
+          <ellipse cx="122" cy="144" rx="8" ry="4" fill="#8FB882" transform="rotate(30 122 144)" opacity="0.8">
+            <animateTransform attributeName="transform" type="rotate" values="30 122 144;25 122 144;30 122 144" dur="3.5s" repeatCount="indefinite"/>
+          </ellipse>
+        </svg>
+      </div>
+
+      <h1>BloomSkills</h1>
+      <p class="tagline">Grow through every little experience.</p>
+      <p>
+        Không có ai sinh ra đã biết cách giao tiếp.<br>
+        Không có ai bước vào công việc đầu tiên mà không từng lo lắng.<br>
+        BloomSkills ở đây để cùng bạn trưởng thành từng ngày.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#journal" class="btn-primary">
+          Khám phá bài viết
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#community" class="btn-secondary">
+          Tham gia cộng đồng
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>Khám phá</span>
+      <div class="arrow"></div>
+    </div>
+  </section>
+
+  <!-- ==================== FEATURED TOPICS ==================== -->
+  <section class="section topics" id="topics">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Chủ đề nổi bật</span>
+        <h2 class="section-title">Những kỹ năng không ai dạy bạn ở trường</h2>
+        <p class="section-desc">Khám phá các chủ đề mà BloomSkills đang đồng hành cùng hàng ngàn bạn trẻ mỗi ngày.</p>
+      </div>
+
+      <div class="topics-grid">
+        <div class="topic-card fade-in">
+          <div class="topic-icon"><svg><use href="#icon-communication"/></svg></div>
+          <h3>Communication</h3>
+          <p>Lắng nghe, đặt câu hỏi, feedback, thuyết trình</p>
+        </div>
+        <div class="topic-card fade-in">
+          <div class="topic-icon"><svg><use href="#icon-workplace"/></svg></div>
+          <h3>Workplace</h3>
+          <p>Intern, onboarding, teamwork, office politics</p>
+        </div>
+        <div class="topic-card fade-in">
+          <div class="topic-icon"><svg><use href="#icon-selfgrowth"/></svg></div>
+          <h3>Self Growth</h3>
+          <p>Overthinking, burnout, self-awareness, confidence</p>
+        </div>
+        <div class="topic-card fade-in">
+          <div class="topic-icon"><svg><use href="#icon-career"/></svg></div>
+          <h3>Career</h3>
+          <p>CV, interview, internship, career change</p>
+        </div>
+        <div class="topic-card fade-in">
+          <div class="topic-icon"><svg><use href="#icon-relationships"/></svg></div>
+          <h3>Relationships</h3>
+          <p>Bạn bè, đồng nghiệp, mentor, boundary</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== JOURNAL (Blog) ==================== -->
+  <section class="section journal" id="journal">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Journal</span>
+        <h2 class="section-title">Những bài viết mới nhất</h2>
+        <p class="section-desc">Góc nhìn, trải nghiệm và câu chuyện để bạn hiểu bản thân hơn một chút mỗi ngày.</p>
+      </div>
+
+      <div class="journal-grid">
+        <a href="#" class="journal-featured fade-in">
+          <div class="journal-featured-img" style="background: linear-gradient(135deg, #D4B89C, #9AB88D);">
+            <svg><use href="#illust-reading"/></svg>
+          </div>
+          <div class="journal-featured-content">
+            <span class="journal-tag tag-workplace">Workplace</span>
+            <h3>Group project không dạy bạn làm nhóm. Nó dạy bạn đọc người.</h3>
+            <p>Khi nhìn lại, những lần "ôm hết việc" không phải vì bạn giỏi hơn. Mà vì bạn chưa biết cách tin tưởng và phân công. Đó là bài học mà không giáo trình nào viết.</p>
+            <span class="read-more">Đọc tiếp →</span>
+          </div>
+        </a>
+
+        <a href="#" class="journal-card fade-in">
+          <div class="journal-card-img" style="background: linear-gradient(135deg, #F0B0C2, #E8899E);">
+            <svg><use href="#illust-sad"/></svg>
+          </div>
+          <div class="journal-card-content">
+            <span class="journal-tag tag-selfgrowth">Self Growth</span>
+            <h3>Ghost sau tốt nghiệp — khi mọi thứ bỗng trở nên im lặng</h3>
+            <p>Bốn năm đại học, bạn có hàng trăm người xung quanh. Rồi một ngày, tất cả biến mất.</p>
+            <div class="journal-meta">
+              <span>5 phút đọc</span>
+              <span>12 Tháng 6, 2026</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="journal-card fade-in">
+          <div class="journal-card-img" style="background: linear-gradient(135deg, #9AB88D, #6B8F5E);">
+            <svg><use href="#illust-thinking"/></svg>
+          </div>
+          <div class="journal-card-content">
+            <span class="journal-tag tag-communication">Communication</span>
+            <h3>Tại sao người càng giỏi càng ít nói?</h3>
+            <p>Im lặng không phải lúc nào cũng là EQ cao. Đôi khi đó là sự né tránh.</p>
+            <div class="journal-meta">
+              <span>4 phút đọc</span>
+              <span>8 Tháng 6, 2026</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SKILLS LIBRARY ==================== -->
+  <section class="section skills-library" id="skills">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Skills Library</span>
+        <h2 class="section-title">Thư viện kỹ năng</h2>
+        <p class="section-desc">Không chỉ bài viết — đây là nơi bạn tìm được chính xác kỹ năng bạn cần, ngay lúc bạn cần.</p>
+      </div>
+
+      <div class="skills-categories">
+        <div class="skill-category fade-in">
+          <div class="skill-category-header">
+            <div class="skill-category-icon" style="background: var(--pastel-pink-light);"><svg><use href="#icon-communication"/></svg></div>
+            <h3>Communication</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Lắng nghe</span>
+            <span class="skill-tag">Đặt câu hỏi</span>
+            <span class="skill-tag">Feedback</span>
+            <span class="skill-tag">Thuyết trình</span>
+            <span class="skill-tag">Networking</span>
+          </div>
+        </div>
+
+        <div class="skill-category fade-in">
+          <div class="skill-category-header">
+            <div class="skill-category-icon" style="background: var(--sage-green-light);"><svg><use href="#icon-workplace"/></svg></div>
+            <h3>Workplace</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Intern</span>
+            <span class="skill-tag">Onboarding</span>
+            <span class="skill-tag">Làm việc nhóm</span>
+            <span class="skill-tag">Office politics</span>
+            <span class="skill-tag">Email</span>
+            <span class="skill-tag">Meeting</span>
+          </div>
+        </div>
+
+        <div class="skill-category fade-in">
+          <div class="skill-category-header">
+            <div class="skill-category-icon" style="background: var(--warm-beige-light);"><svg><use href="#icon-selfgrowth"/></svg></div>
+            <h3>Self Growth</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Overthinking</span>
+            <span class="skill-tag">Time Management</span>
+            <span class="skill-tag">Burnout</span>
+            <span class="skill-tag">Self Awareness</span>
+            <span class="skill-tag">Confidence</span>
+          </div>
+        </div>
+
+        <div class="skill-category fade-in">
+          <div class="skill-category-header">
+            <div class="skill-category-icon" style="background: var(--coral-light);"><svg><use href="#icon-career"/></svg></div>
+            <h3>Career</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">CV</span>
+            <span class="skill-tag">Interview</span>
+            <span class="skill-tag">Internship</span>
+            <span class="skill-tag">Promotion</span>
+            <span class="skill-tag">Career Change</span>
+          </div>
+        </div>
+
+        <div class="skill-category fade-in">
+          <div class="skill-category-header">
+            <div class="skill-category-icon" style="background: #E0D4F0;"><svg><use href="#icon-relationships"/></svg></div>
+            <h3>Relationships</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Bạn bè</span>
+            <span class="skill-tag">Đồng nghiệp</span>
+            <span class="skill-tag">Mentor</span>
+            <span class="skill-tag">Conflict</span>
+            <span class="skill-tag">Boundary</span>
+          </div>
+        </div>
+
+        <div class="skill-category fade-in">
+          <div class="skill-category-header">
+            <div class="skill-category-icon" style="background: #FFF3CD;"><svg><use href="#icon-corner"/></svg></div>
+            <h3>Bloom's Corner</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Bloom's Thoughts</span>
+            <span class="skill-tag">Bloom's Diary</span>
+            <span class="skill-tag">Sunday Reflection</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== REAL STORIES ==================== -->
+  <section class="section real-stories" id="stories">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Real Stories</span>
+        <h2 class="section-title">Câu chuyện thật từ người thật</h2>
+        <p class="section-desc">Gửi câu chuyện ẩn danh. BloomSkills sẽ lắng nghe và chia sẻ góc nhìn cùng bạn.</p>
+      </div>
+
+      <div class="stories-grid">
+        <div class="story-card fade-in">
+          <div class="story-quote">"Hôm nay mình bị sếp mắng trước mặt cả team. Mình không sai, nhưng mình không dám nói gì. Về nhà cứ replay lại mãi trong đầu..."</div>
+          <div class="story-author">
+            <div class="story-avatar"><svg width="40" height="40"><use href="#avatar-bloom-pink"/></svg></div>
+            <div class="story-author-info">
+              <div class="name">Ẩn danh</div>
+              <div class="role">Nhân viên văn phòng, 24 tuổi</div>
+            </div>
+          </div>
+          <div class="story-bloom-response">
+            <svg class="bloom-mini" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(45,38)"><use href="#bloom-base"/><path d="M -2 3 Q 0 4.5 2 3" stroke="#1A2E1B" stroke-width="1" fill="none" stroke-linecap="round"/></g>
+            </svg>
+            <p><strong>Bloom nói:</strong> Việc bị mắng trước mặt người khác không phải lỗi của bạn. Cảm xúc "replay" đó rất bình thường. Hãy cho phép mình buồn — rồi mình sẽ nói về cách đặt ranh giới nhé.</p>
+          </div>
+        </div>
+
+        <div class="story-card fade-in">
+          <div class="story-quote">"Mình tốt nghiệp loại giỏi nhưng 3 tháng rồi chưa tìm được việc. Mọi người cứ hỏi 'Có việc chưa?' — mình không biết trả lời sao nữa."</div>
+          <div class="story-author">
+            <div class="story-avatar"><svg width="40" height="40"><use href="#avatar-bloom-green"/></svg></div>
+            <div class="story-author-info">
+              <div class="name">Ẩn danh</div>
+              <div class="role">Fresh graduate, 22 tuổi</div>
+            </div>
+          </div>
+          <div class="story-bloom-response">
+            <svg class="bloom-mini" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(45,38)"><use href="#bloom-base"/><path d="M -2 3 Q 0 4.5 2 3" stroke="#1A2E1B" stroke-width="1" fill="none" stroke-linecap="round"/></g>
+            </svg>
+            <p><strong>Bloom nói:</strong> Bằng giỏi không bảo đảm việc làm — và điều đó không có nghĩa là bạn kém. Thị trường khó, timing quan trọng. Mình sẽ chia sẻ cách xây CV và networking hiệu quả hơn nhé.</p>
+          </div>
+        </div>
+
+        <div class="story-card fade-in">
+          <div class="story-quote">"Mình overthink mọi thứ. Sếp nói 'cần cải thiện' — mình nghĩ mình sắp bị đuổi. Bạn bè không rep tin — mình nghĩ họ ghét mình. Mệt lắm."</div>
+          <div class="story-author">
+            <div class="story-avatar"><svg width="40" height="40"><use href="#avatar-bloom-beige"/></svg></div>
+            <div class="story-author-info">
+              <div class="name">Ẩn danh</div>
+              <div class="role">Sinh viên năm 3, 21 tuổi</div>
+            </div>
+          </div>
+          <div class="story-bloom-response">
+            <svg class="bloom-mini" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(45,38)"><use href="#bloom-base"/><path d="M -2 3 Q 0 4.5 2 3" stroke="#1A2E1B" stroke-width="1" fill="none" stroke-linecap="round"/></g>
+            </svg>
+            <p><strong>Bloom nói:</strong> Overthinking là dấu hiệu bạn quan tâm — nhưng nó cũng đang làm bạn kiệt sức. Mình có một bài về "5-5-5 rule" giúp bạn nhìn mọi thứ rõ hơn.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BLOOM'S PICKS ==================== -->
+  <section class="section bloom-picks">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Bloom's Picks</span>
+        <h2 class="section-title">Bloom đọc gì tuần này?</h2>
+        <p class="section-desc">Những bài viết, podcast và nguồn cảm hứng mà Bloom muốn chia sẻ với bạn.</p>
+      </div>
+
+      <div class="picks-scroll">
+        <div class="pick-card fade-in">
+          <div class="pick-card-img" style="background: linear-gradient(135deg, #F0B0C2, #E8899E);"><svg><use href="#illust-book"/></svg></div>
+          <div class="pick-card-content">
+            <h4>Im lặng không phải lúc nào cũng là EQ cao</h4>
+            <p>Đôi khi im lặng là khôn ngoan. Đôi khi là né tránh.</p>
+          </div>
+        </div>
+        <div class="pick-card fade-in">
+          <div class="pick-card-img" style="background: linear-gradient(135deg, #9AB88D, #6B8F5E);"><svg><use href="#illust-mic"/></svg></div>
+          <div class="pick-card-content">
+            <h4>Podcast: Lần đầu đi làm, không ai dạy mình điều này</h4>
+            <p>Những bài học nhỏ từ ngày đầu tiên ở công ty.</p>
+          </div>
+        </div>
+        <div class="pick-card fade-in">
+          <div class="pick-card-img" style="background: linear-gradient(135deg, #D4B89C, #C4B0E0);"><svg><use href="#illust-pen"/></svg></div>
+          <div class="pick-card-content">
+            <h4>Bloom's Diary: Chủ nhật yên tĩnh</h4>
+            <p>Một tuần trôi qua. Bạn ổn chứ?</p>
+          </div>
+        </div>
+        <div class="pick-card fade-in">
+          <div class="pick-card-img" style="background: linear-gradient(135deg, #FFE8A0, #FFC078);"><svg><use href="#illust-bulb"/></svg></div>
+          <div class="pick-card-content">
+            <h4>5 câu hỏi giúp bạn hiểu bản thân hơn</h4>
+            <p>Self-reflection không cần phức tạp.</p>
+          </div>
+        </div>
+        <div class="pick-card fade-in">
+          <div class="pick-card-img" style="background: linear-gradient(135deg, #BBDEFB, #90CAF9);"><svg><use href="#illust-leaf"/></svg></div>
+          <div class="pick-card-content">
+            <h4>Khi nào nên nghỉ việc? Và khi nào nên ở lại?</h4>
+            <p>Không phải cứ khó là phải bỏ.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PODCAST ==================== -->
+  <section class="section podcast-section" id="podcast">
+    <div class="container">
+      <div class="podcast-content">
+        <div class="podcast-info fade-in">
+          <span class="section-label">Podcast</span>
+          <h2>Bloom Talks</h2>
+          <p>Mỗi tập 15-20 phút. Một câu chuyện. Một góc nhìn. Một điều bạn có thể áp dụng ngay.</p>
+          <a href="#" class="btn-primary" style="width: fit-content;">
+            Nghe ngay
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </a>
+        </div>
+        <div class="podcast-episodes fade-in">
+          <div class="episode-card">
+            <div class="episode-play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+            <div class="episode-info">
+              <h4>Ep.01 — Lần đầu đi thực tập, không ai dạy mình điều này</h4>
+              <span>18 phút · 2.3K lượt nghe</span>
+            </div>
+          </div>
+          <div class="episode-card">
+            <div class="episode-play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+            <div class="episode-info">
+              <h4>Ep.02 — Overthinking: khi não bạn không chịu im</h4>
+              <span>15 phút · 1.8K lượt nghe</span>
+            </div>
+          </div>
+          <div class="episode-card">
+            <div class="episode-play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+            <div class="episode-info">
+              <h4>Ep.03 — Làm sao để nói "không" mà không thấy có lỗi?</h4>
+              <span>20 phút · 1.5K lượt nghe</span>
+            </div>
+          </div>
+          <div class="episode-card">
+            <div class="episode-play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+            <div class="episode-info">
+              <h4>Ep.04 — Office politics: sinh tồn nơi công sở</h4>
+              <span>22 phút · 1.2K lượt nghe</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT / BRAND STORY ==================== -->
+  <section class="section about-section" id="about">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-text fade-in">
+          <span class="section-label">Câu chuyện của chúng mình</span>
+          <h2>BloomSkills ra đời từ những điều rất bình thường.</h2>
+          <p>Là những buổi làm việc nhóm không ai muốn làm. Là lần đầu đi thực tập mà không biết phải mở lời với đồng nghiệp như thế nào.</p>
+          <p>Là cảm giác bị ghost sau khi tốt nghiệp. Là những lần overthinking chỉ vì một câu nói của sếp.</p>
+          <p>Là lúc nhận ra rằng trường học dạy rất nhiều kiến thức, nhưng lại ít khi dạy cách đối diện với những tình huống rất đời thường.</p>
+          <p class="highlight">"Chúng mình tin rằng không ai trưởng thành chỉ sau một khóa học. Nhưng mỗi trải nghiệm nhỏ đều có thể khiến một người nở hoa hơn ngày hôm qua."</p>
+        </div>
+        <div class="about-visual fade-in">
+          <div class="about-illustration">
+            <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" width="280">
+              <g transform="translate(150,130)">
+                <ellipse cx="0" cy="-50" rx="25" ry="45" fill="#E8899E" transform="rotate(0)" opacity="0.9">
+                  <animateTransform attributeName="transform" type="rotate" values="0 0 0;3 0 0;0 0 0" dur="4s" repeatCount="indefinite"/>
+                </ellipse>
+                <ellipse cx="0" cy="-50" rx="25" ry="45" fill="#F0B0C2" transform="rotate(72)" opacity="0.85">
+                  <animateTransform attributeName="transform" type="rotate" values="72 0 0;69 0 0;72 0 0" dur="4.2s" repeatCount="indefinite"/>
+                </ellipse>
+                <ellipse cx="0" cy="-50" rx="25" ry="45" fill="#E8899E" transform="rotate(144)" opacity="0.8">
+                  <animateTransform attributeName="transform" type="rotate" values="144 0 0;147 0 0;144 0 0" dur="3.8s" repeatCount="indefinite"/>
+                </ellipse>
+                <ellipse cx="0" cy="-50" rx="25" ry="45" fill="#F0B0C2" transform="rotate(216)" opacity="0.85">
+                  <animateTransform attributeName="transform" type="rotate" values="216 0 0;213 0 0;216 0 0" dur="4.5s" repeatCount="indefinite"/>
+                </ellipse>
+                <ellipse cx="0" cy="-50" rx="25" ry="45" fill="#E8899E" transform="rotate(288)" opacity="0.9">
+                  <animateTransform attributeName="transform" type="rotate" values="288 0 0;291 0 0;288 0 0" dur="4.1s" repeatCount="indefinite"/>
+                </ellipse>
+                <circle cx="0" cy="0" r="30" fill="#FFD4A8"/>
+                <circle cx="-22" cy="8" r="8" fill="#E8899E" opacity="0.35"/>
+                <circle cx="22" cy="8" r="8" fill="#E8899E" opacity="0.35"/>
+                <circle cx="-9" cy="-5" r="5" fill="#1A2E1B"/>
+                <circle cx="-7.5" cy="-7" r="2" fill="white" opacity="0.8"/>
+                <circle cx="9" cy="-5" r="5" fill="#1A2E1B"/>
+                <circle cx="10.5" cy="-7" r="2" fill="white" opacity="0.8"/>
+                <path d="M -8 10 Q 0 22 8 10" stroke="#1A2E1B" stroke-width="2.5" fill="none" stroke-linecap="round">
+                  <animate attributeName="d" values="M -8 10 Q 0 22 8 10;M -10 10 Q 0 25 10 10;M -8 10 Q 0 22 8 10" dur="3s" repeatCount="indefinite"/>
+                </path>
+              </g>
+              <path d="M 150 165 Q 150 210 150 250" stroke="#6B8F5E" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M 150 195 Q 125 180 115 188" stroke="#6B8F5E" stroke-width="3.5" fill="none" stroke-linecap="round">
+                <animateTransform attributeName="transform" type="rotate" values="0 150 195;6 150 195;0 150 195" dur="3s" repeatCount="indefinite"/>
+              </path>
+              <ellipse cx="118" cy="185" rx="12" ry="6" fill="#8FB882" transform="rotate(-30 118 185)" opacity="0.8">
+                <animateTransform attributeName="transform" type="rotate" values="-30 118 185;-24 118 185;-30 118 185" dur="3s" repeatCount="indefinite"/>
+              </ellipse>
+              <path d="M 150 220 Q 175 205 185 213" stroke="#6B8F5E" stroke-width="3.5" fill="none" stroke-linecap="round">
+                <animateTransform attributeName="transform" type="rotate" values="0 150 220;-6 150 220;0 150 220" dur="3.5s" repeatCount="indefinite"/>
+              </path>
+              <ellipse cx="182" cy="210" rx="12" ry="6" fill="#8FB882" transform="rotate(30 182 210)" opacity="0.8">
+                <animateTransform attributeName="transform" type="rotate" values="30 182 210;24 182 210;30 182 210" dur="3.5s" repeatCount="indefinite"/>
+              </ellipse>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CORE VALUES ==================== -->
+  <section class="section values-section" id="values">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Core Values</span>
+        <h2 class="section-title">Những giá trị cốt lõi</h2>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-card fade-in">
+          <div class="value-number">01</div>
+          <h3>Empathy</h3>
+          <p>Luôn bắt đầu từ sự thấu hiểu.</p>
+        </div>
+        <div class="value-card fade-in">
+          <div class="value-number">02</div>
+          <h3>Growth</h3>
+          <p>Mỗi ngày tiến bộ một chút.</p>
+        </div>
+        <div class="value-card fade-in">
+          <div class="value-number">03</div>
+          <h3>Authenticity</h3>
+          <p>Chia sẻ thật. Không giáo điều. Không phán xét.</p>
+        </div>
+        <div class="value-card fade-in">
+          <div class="value-number">04</div>
+          <h3>Practicality</h3>
+          <p>Điều gì cũng phải áp dụng được.</p>
+        </div>
+        <div class="value-card fade-in">
+          <div class="value-number">05</div>
+          <h3>Community</h3>
+          <p>Cùng nhau trưởng thành.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RESOURCES ==================== -->
+  <section class="section resources" id="resources">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Bloom Resources</span>
+        <h2 class="section-title">Công cụ miễn phí cho bạn</h2>
+        <p class="section-desc">Checklist, template, PDF — tất cả những gì bạn cần để bắt đầu.</p>
+      </div>
+
+      <div class="resources-grid">
+        <div class="resource-card fade-in">
+          <div class="resource-icon"><svg><use href="#res-cv"/></svg></div>
+          <div class="resource-info">
+            <h4>CV Template</h4>
+            <p>Mẫu CV sạch, chuyên nghiệp cho sinh viên và fresh graduate.</p>
+            <span class="resource-badge">Free PDF</span>
+          </div>
+        </div>
+        <div class="resource-card fade-in">
+          <div class="resource-icon"><svg><use href="#res-notes"/></svg></div>
+          <div class="resource-info">
+            <h4>Meeting Notes Template</h4>
+            <p>Ghi chú cuộc họp hiệu quả — không bỏ sót điều quan trọng.</p>
+            <span class="resource-badge">Free Template</span>
+          </div>
+        </div>
+        <div class="resource-card fade-in">
+          <div class="resource-icon"><svg><use href="#res-journal"/></svg></div>
+          <div class="resource-info">
+            <h4>Reflection Journal</h4>
+            <p>Nhật ký tự vấn hàng tuần — hiểu mình hơn trong 10 phút.</p>
+            <span class="resource-badge">Free PDF</span>
+          </div>
+        </div>
+        <div class="resource-card fade-in">
+          <div class="resource-icon"><svg><use href="#res-goal"/></svg></div>
+          <div class="resource-info">
+            <h4>Goal Planner</h4>
+            <p>Lập mục tiêu theo phương pháp SMART dành riêng cho người trẻ.</p>
+            <span class="resource-badge">Free PDF</span>
+          </div>
+        </div>
+        <div class="resource-card fade-in">
+          <div class="resource-icon"><svg><use href="#res-checklist"/></svg></div>
+          <div class="resource-info">
+            <h4>Internship Checklist</h4>
+            <p>Chuẩn bị gì trước ngày đầu tiên đi thực tập?</p>
+            <span class="resource-badge">Free Checklist</span>
+          </div>
+        </div>
+        <div class="resource-card fade-in">
+          <div class="resource-icon"><svg><use href="#res-email"/></svg></div>
+          <div class="resource-info">
+            <h4>Email Templates</h4>
+            <p>Mẫu email chuyên nghiệp cho mọi tình huống công việc.</p>
+            <span class="resource-badge">Free Template</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== NEWSLETTER ==================== -->
+  <section class="section newsletter" id="newsletter">
+    <div class="container">
+      <div class="newsletter-box fade-in">
+        <span class="section-label">Mỗi Chủ nhật</span>
+        <h2>Bloom Weekly</h2>
+        <p class="subtitle">5 phút đọc mỗi tuần. Không spam. Không quảng cáo.</p>
+        <p>Một câu chuyện. Một bài học. Một công cụ. Một quote. Đó là tất cả những gì bạn cần để bắt đầu tuần mới tốt hơn.</p>
+
+        <div class="newsletter-features">
+          <div class="newsletter-feature">
+            <span class="check">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>
+            </span>
+            Một câu chuyện
+          </div>
+          <div class="newsletter-feature">
+            <span class="check">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>
+            </span>
+            Một bài học
+          </div>
+          <div class="newsletter-feature">
+            <span class="check">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>
+            </span>
+            Một công cụ
+          </div>
+          <div class="newsletter-feature">
+            <span class="check">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>
+            </span>
+            Một quote
+          </div>
+        </div>
+
+        <form class="newsletter-form">
+          <input type="email" placeholder="Email của bạn" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== COMMUNITY ==================== -->
+  <section class="section community" id="community">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Community</span>
+        <h2 class="section-title">Cùng nhau trưởng thành</h2>
+        <p class="section-desc">Tham gia cộng đồng BloomSkills — nơi bạn không cần phải hoàn hảo để được chào đón.</p>
+      </div>
+
+      <div class="community-grid">
+        <div class="community-card fade-in">
+          <div class="community-icon"><svg><use href="#comm-facebook"/></svg></div>
+          <h3>Facebook Group</h3>
+          <p>Thảo luận, chia sẻ và kết nối với cộng đồng Bloom.</p>
+          <span class="community-link">Tham gia →</span>
+        </div>
+        <div class="community-card fade-in">
+          <div class="community-icon"><svg><use href="#comm-discord"/></svg></div>
+          <h3>Discord</h3>
+          <p>Chat trực tiếp, voice channels và study groups.</p>
+          <span class="community-link">Tham gia →</span>
+        </div>
+        <div class="community-card fade-in">
+          <div class="community-icon"><svg><use href="#comm-zalo"/></svg></div>
+          <h3>Zalo</h3>
+          <p>Nhóm Zalo cho các bạn thích sự tiện lợi.</p>
+          <span class="community-link">Tham gia →</span>
+        </div>
+        <div class="community-card fade-in">
+          <div class="community-icon"><svg><use href="#comm-workshop"/></svg></div>
+          <h3>Workshops</h3>
+          <p>Workshop online miễn phí mỗi tháng.</p>
+          <span class="community-link">Xem lịch →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <svg width="36" height="36" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(45,38)">
+                <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#E8899E" transform="rotate(0)" opacity="0.9"/>
+                <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#F0B0C2" transform="rotate(72)" opacity="0.85"/>
+                <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#E8899E" transform="rotate(144)" opacity="0.8"/>
+                <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#F0B0C2" transform="rotate(216)" opacity="0.85"/>
+                <ellipse cx="0" cy="-14" rx="7" ry="12" fill="#E8899E" transform="rotate(288)" opacity="0.9"/>
+                <circle cx="0" cy="0" r="8" fill="#FFD4A8"/>
+                <circle cx="-3" cy="-1" r="1.3" fill="#1A2E1B"/>
+                <circle cx="3" cy="-1" r="1.3" fill="#1A2E1B"/>
+                <path d="M -2 3 Q 0 5 2 3" stroke="#1A2E1B" stroke-width="1" fill="none" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <span>BloomSkills</span>
+          </div>
+          <p>Giúp người trẻ phát triển những kỹ năng không được dạy đầy đủ trong trường học thông qua những câu chuyện thật, góc nhìn đa chiều và kiến thức dễ tiếp cận.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Instagram"><svg width="16" height="16"><use href="#social-instagram"/></svg></a>
+            <a href="#" aria-label="Facebook"><svg width="16" height="16"><use href="#social-facebook"/></svg></a>
+            <a href="#" aria-label="LinkedIn"><svg width="16" height="16"><use href="#social-linkedin"/></svg></a>
+            <a href="#" aria-label="Email"><svg width="16" height="16"><use href="#social-email"/></svg></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Khám phá</h4>
+          <ul>
+            <li><a href="#journal">Journal</a></li>
+            <li><a href="#skills">Skills Library</a></li>
+            <li><a href="#stories">Real Stories</a></li>
+            <li><a href="#podcast">Podcast</a></li>
+            <li><a href="#resources">Resources</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Cộng đồng</h4>
+          <ul>
+            <li><a href="#">Facebook Group</a></li>
+            <li><a href="#">Discord</a></li>
+            <li><a href="#">Zalo</a></li>
+            <li><a href="#">Workshop</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>BloomSkills</h4>
+          <ul>
+            <li><a href="#about">About Bloom</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Use</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 BloomSkills. Grow through every little experience.</span>
+        <span>Made with
+          <svg width="14" height="14" viewBox="0 0 60 60" style="vertical-align: middle; margin: 0 2px;">
+            <g transform="translate(30,28) scale(0.7)"><use href="#bloom-base"/></g>
+          </svg>
+          in Vietnam</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
